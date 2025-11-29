@@ -1,6 +1,12 @@
+
 const express = require('express');
 const app = express();
 app.use(express.json());
+
+const receivedData = [{
+    "nome" : "Carol",
+    "idade": 17
+}];
 
 
 app.get("/", function(req, res){
@@ -14,26 +20,19 @@ app.get("/json", function(req, res){
     });
 });
 
-app.post("/dados", function(req, res) {
-    const { name } = req.body;
-
-    
-    if (!name) {
-        return res.status(400).json({
-            error: "O campo 'name' é obrigatório."
-        });
+app.post("/data", function(req, res){
+    receivedData.push(req.body);
+    res.json({message: "Data received successfully", data: req.body});
+    if(!req.body.nome || Object.keys(req.body).length === 0){
+       return res.status(400).json({error: "Invalid data: 'nome' field is required" });
     }
-
-   
-    res.json({
-        message: "Dados recebidos com sucesso!",
-        recebido: req.body
-    });
 });
 
-        
-
+app.use(404, function(req, res){
+    res.status(404).send("Error 404: Resource not found");
+});        
 
 app.listen(3000, ()=>{
     console.log('API is running on http://localhost:3000');
-})
+});
+

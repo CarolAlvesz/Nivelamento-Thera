@@ -2,7 +2,7 @@ const http = require("http");
 const server = http.createServer(function(req, res) {
    
     if (req.url === "/json") {
-        res.writeHead(200, { 'Content-Type': 'text/plain' });
+        res.writeHead(200, { 'Content-Type': 'aplication/json' });
         const dados = {
             message: "Hello, this is a JSON response",
             status: "success"
