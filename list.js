@@ -108,8 +108,6 @@ app.delete("/users/:userId/tasks/:tasksId", function(req, res){
     return res.status(200).json({ message: "Tarefa deletada com sucesso" });
 });
 
-
 app.listen(8000, ()=>{
     console.log('to-do list is running on http://localhost:8000');
 });
-
